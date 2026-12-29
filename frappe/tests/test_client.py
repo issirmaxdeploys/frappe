@@ -127,6 +127,7 @@ class TestClient(IntegrationTestCase):
 		)
 
 		self.assertRaises(frappe.PermissionError, execute_cmd, "frappe.client.save")
+		self.assertRaises(frappe.MethodNotAllowed, execute_cmd, "frappe.client.save")
 
 	def test_upload_file_respects_method_http_restriction(self):
 		"""`upload_file`'s `method` param must respect the target's HTTP method policy."""

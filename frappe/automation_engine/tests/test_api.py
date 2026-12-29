@@ -135,7 +135,7 @@ class TestWriteEndpointsArePostOnly(FrappeAPITestCase):
 		for name in self.ENDPOINTS:
 			with self.subTest(name):
 				response = self.get(self.method(f"frappe.automation_engine.api.{name}"), {"sid": self.sid})
-				self.assertEqual(response.status_code, 403)
+				self.assertEqual(response.status_code, 405)
 
 	def test_post_reaches_the_endpoint(self):
 		# A missing flow gives 404 from the endpoint itself, so POST got past the method check.

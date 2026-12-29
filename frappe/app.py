@@ -427,6 +427,13 @@ def handle_exception(e):
 			message=_("You do not have enough permissions to complete the action"),
 		).render()
 
+	elif http_status_code == 405:
+		response = ErrorPage(
+			http_status_code=http_status_code,
+			title=_("Method Not Allowed"),
+			message=_("This resource does not accept the request method"),
+		).render()
+
 	elif http_status_code == 404:
 		response = ErrorPage(
 			http_status_code=http_status_code,

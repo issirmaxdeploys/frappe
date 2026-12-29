@@ -265,7 +265,7 @@ class TestResourceAPIV2(FrappeAPITestCase):
 				self.resource("Website Theme", "Standard", "method", "get_apps"), {"sid": self.sid}
 			)
 
-		self.assertEqual(response.status_code, 403)
+		self.assertEqual(response.status_code, 405)
 
 	def test_update_document_v2(self):
 		generated_desc = frappe.mock("paragraph")

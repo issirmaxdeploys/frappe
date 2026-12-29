@@ -111,8 +111,14 @@ def is_valid_http_method(method):
 	if not request:
 		return
 
-	if request.method not in frappe.allowed_http_methods_for_whitelisted_func[method]:
-		frappe.throw_permission_error()
+	allowed_methods = frappe.allowed_http_methods_for_whitelisted_func[method]
+	if request.method not in allowed_methods:
+		frappe.local.response_headers["Allow"] = ", ".join(allowed_methods)
+		frappe.throw(
+			_("Method {0} is not allowed for this endpoint").format(request.method),
+			frappe.MethodNotAllowed,
+			title=_("Method Not Allowed"),
+		)
 
 
 @frappe.whitelist(allow_guest=True, methods=["POST"], rate_limit=None)  # nosemgrep: guest-whitelisted-method

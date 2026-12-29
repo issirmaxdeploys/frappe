@@ -42,7 +42,7 @@ class TestCurrentBuildVersionAPI(FrappeAPITestCase):
 		path = self.method("frappe.sessions.get_current_build_version")
 
 		self.assertEqual(self.get(path, {"sid": self.sid}).status_code, 200)
-		self.assertEqual(self.post(path, {"sid": self.sid}).status_code, 403)
+		self.assertEqual(self.post(path, {"sid": self.sid}).status_code, 405)
 		self.assertEqual(self.get(path, {"sid": "Guest"}).status_code, 403)
 
 	def test_website_user_can_read_it(self):

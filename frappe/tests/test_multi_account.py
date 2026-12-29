@@ -321,7 +321,7 @@ class TestMultiAccount(IntegrationTestCase):
 	def test_get_is_refused(self):
 		browser = self.browser_with_a_and_b()
 		for method in ("list_accounts", "begin_add_account", "switch_account", "sign_out", "sign_out_all"):
-			self.assertEqual(browser.call(method, method="GET").status_code, 403, method)
+			self.assertEqual(browser.call(method, method="GET").status_code, 405, method)
 		self.assertEqual(browser.user, self.b)
 
 	def test_csrf_token_is_required(self):

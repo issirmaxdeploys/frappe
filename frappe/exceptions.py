@@ -42,6 +42,12 @@ class PermissionError(Exception):
 	http_status_code = 403
 
 
+class MethodNotAllowed(PermissionError):
+	"""HTTP method is not allowed for a whitelisted method. Subclasses PermissionError for backward compatibility."""
+
+	http_status_code = 405
+
+
 class WebsiteUserNotAllowedError(PermissionError):
 	pass
 

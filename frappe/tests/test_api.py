@@ -345,7 +345,7 @@ class TestResourceAPI(FrappeAPITestCase):
 				{"run_method": "get_apps", "sid": self.sid},
 			)
 
-		self.assertEqual(response.status_code, 403)
+		self.assertEqual(response.status_code, 405)
 
 
 class TestWriteResponsesFieldLevelRead(FrappeAPITestCase):
@@ -837,7 +837,8 @@ class TestQueryMethod(FrappeAPITestCase):
 		):
 			response = self.query(self.method("frappe.tests.test_api.test"), {"sid": self.sid})
 
-		self.assertEqual(response.status_code, 403)
+		self.assertEqual(response.status_code, 405)
+		self.assertEqual(response.headers.get("Allow"), "POST")
 
 	def test_execute_doc_method_v1(self):
 		response = self.query(
